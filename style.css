@@ -146,8 +146,10 @@ h2 {
 .work-card img, .work-card video {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: top;
   background: #e9e5ed;
 }
 
@@ -169,7 +171,7 @@ h2 {
 
 .placeholder {
   min-height: 220px;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   display: grid;
   place-items: center;
   padding: 20px;
