@@ -244,3 +244,100 @@ footer p {
     min-height: 190px;
   }
 }
+
+
+/* Botões de mídia e visualização ampliada */
+.media-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.media-button img {
+  transition: transform .25s ease;
+}
+
+.media-button:hover img {
+  transform: scale(1.025);
+}
+
+.work-card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #e9e5ed;
+}
+
+.work-info {
+  padding: 15px 17px 0;
+}
+
+.work-info h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.work-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.gallery-note {
+  margin: 24px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: .9rem;
+}
+
+.lightbox {
+  position: fixed;
+  width: min(92vw, 1100px);
+  max-width: none;
+  max-height: 92vh;
+  padding: 48px 16px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #17151b;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(12, 10, 16, .88);
+}
+
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(92vh - 64px);
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #24212a;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .lightbox {
+    width: 96vw;
+    padding: 48px 10px 10px;
+  }
+}
