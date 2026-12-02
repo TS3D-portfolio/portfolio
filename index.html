@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfólio de trabalhos e projetos.">
-  <title>Meu Portfólio</title>
+  <meta name="description" content="Portfólio TS3D — fotos e vídeos de peças e criações impressas em 3D.">
+  <meta name="theme-color" content="#f7f6f3">
+  <title>TS3D | Portfólio</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#">Meu Portfólio</a>
+    <a class="brand" href="#">TS3D <span>PORTFÓLIO</span></a>
     <nav aria-label="Navegação principal">
       <a href="#trabalhos">Trabalhos</a>
       <a href="#sobre">Sobre</a>
@@ -19,9 +20,9 @@
 
   <main>
     <section class="hero">
-      <p class="eyebrow">PORTFÓLIO</p>
-      <h1>Meus trabalhos,<br><span>em um só lugar.</span></h1>
-      <p class="intro">Uma seleção de fotos e vídeos dos meus projetos e criações.</p>
+      <p class="eyebrow">TS3D · CRIAÇÕES</p>
+      <h1>Ideias que ganham<br><span>forma e vida.</span></h1>
+      <p class="intro">Uma seleção de peças, projetos e criações em 3D.</p>
       <a class="button" href="#trabalhos">Ver trabalhos</a>
     </section>
 
@@ -29,50 +30,102 @@
       <div class="section-heading">
         <div>
           <p class="eyebrow">GALERIA</p>
-          <h2>Trabalhos recentes</h2>
+          <h2>Meus trabalhos</h2>
         </div>
-        <p class="hint">Adicione suas imagens e vídeos nos espaços abaixo.</p>
+        <p class="hint">Fotos e vídeos de projetos e peças.</p>
       </div>
 
       <div class="gallery">
-        <!-- Para adicionar uma foto, coloque o arquivo em assets/ e substitua o bloco
-             pelo exemplo: <img src="assets/minha-foto.jpg" alt="Descrição do trabalho"> -->
+        <!-- FOTO: salve os arquivos em assets/fotos/ e use este modelo:
         <article class="work-card">
-          <img src="assets/senhora-elegante-cafe.webp" width="1000" height="1094" loading="lazy"
-               alt="Caricatura 3D de uma senhora de vestido verde-água bordado, segurando uma bolsa dourada, em um café">
-          <h3>Senhora Elegante no Café Aconchegante</h3>
-          <p>Caricatura 3D criada a partir de uma fotografia.</p>
+          <button class="media-button" type="button" data-full="assets/fotos/nome-da-foto.jpg"
+                  aria-label="Ampliar foto: Nome do projeto">
+            <img src="assets/fotos/nome-da-foto.jpg" alt="Descrição da peça ou projeto" loading="lazy">
+          </button>
+          <div class="work-info">
+            <h3>Nome do projeto</h3>
+            <p>Breve descrição do trabalho.</p>
+          </div>
         </article>
+        -->
+
+        <!-- Esta imagem já existe no repositório; mantive o caminho atual para não quebrá-la. -->
         <article class="work-card">
-          <div class="placeholder">Foto / Projeto 02</div>
-          <h3>Nome do trabalho</h3>
-          <p>Breve descrição do projeto.</p>
+          <button class="media-button" type="button"
+                  data-full="assets/senhora-elegante-cafe.webp"
+                  aria-label="Ampliar foto: Senhora Elegante no Café Aconchegante">
+            <img src="assets/senhora-elegante-cafe.webp" width="1000" height="1094" loading="lazy"
+                 alt="Caricatura 3D de uma senhora de vestido verde-água bordado, segurando uma bolsa dourada, em um café">
+          </button>
+          <div class="work-info">
+            <h3>Senhora Elegante no Café Aconchegante</h3>
+            <p>Caricatura 3D criada a partir de uma fotografia.</p>
+          </div>
         </article>
+
+        <!-- VÍDEO: salve os arquivos em assets/videos/ e use este modelo:
         <article class="work-card">
-          <div class="placeholder">Vídeo / Projeto 03</div>
-          <h3>Nome do trabalho</h3>
-          <p>Breve descrição do projeto.</p>
+          <video controls playsinline preload="metadata" poster="assets/miniaturas/nome-do-video.jpg">
+            <source src="assets/videos/nome-do-video.mp4" type="video/mp4">
+            Seu navegador não conseguiu reproduzir este vídeo.
+          </video>
+          <div class="work-info">
+            <h3>Nome do projeto</h3>
+            <p>Breve descrição do vídeo.</p>
+          </div>
         </article>
+        -->
       </div>
+      <p class="gallery-note">Novos trabalhos serão adicionados em breve.</p>
     </section>
 
     <section class="section about" id="sobre">
-      <p class="eyebrow">UM POUCO SOBRE MIM</p>
-      <h2>Olá! Seja bem-vindo(a).</h2>
-      <p>Este espaço reúne alguns dos meus trabalhos. Em breve, esta seção poderá contar um pouco mais sobre mim e sobre o processo de criação.</p>
+      <p class="eyebrow">TS3D</p>
+      <h2>Bem-vindo(a) ao meu portfólio.</h2>
+      <p>Este espaço reúne uma seleção de trabalhos, peças e projetos. Volte sempre para conferir as novidades.</p>
     </section>
 
     <section class="section contact" id="contato">
       <p class="eyebrow">VAMOS CONVERSAR?</p>
       <h2>Entre em contato</h2>
-      <p>Adicione aqui seu e-mail ou suas redes sociais.</p>
-      <a class="text-link" href="mailto:seuemail@exemplo.com">seuemail@exemplo.com</a>
+      <p>Em breve, mais informações de contato.</p>
     </section>
   </main>
 
   <footer>
-    <p>© 2026 – Todos os direitos reservados.</p>
+    <p>© 2026 TS3D – Todos os direitos reservados.</p>
     <p>Fotografias, vídeos e criações autorais. Reprodução somente com autorização.</p>
   </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Visualização ampliada da imagem">
+    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
+    <img src="" alt="">
+  </dialog>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = lightbox.querySelector('img');
+
+    document.querySelectorAll('.media-button').forEach((button) => {
+      button.addEventListener('click', () => {
+        const thumbnail = button.querySelector('img');
+        lightboxImage.src = button.dataset.full;
+        lightboxImage.alt = thumbnail.alt;
+        lightbox.showModal();
+      });
+    });
+
+    lightbox.querySelector('.lightbox-close').addEventListener('click', () => {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener('close', () => {
+      lightboxImage.src = '';
+    });
+  </script>
 </body>
 </html>
