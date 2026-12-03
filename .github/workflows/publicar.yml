@@ -1,0 +1,57 @@
+name: Atualizar portfólio
+
+# A cada push na main: converte as imagens novas para WebP, cria os info.md que faltam,
+# regenera o galeria.json e publica o site no GitHub Pages.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install pillow pillow-heif markdown
+
+      - name: Processar fotos e gerar galeria.json
+        run: python scripts/processar.py
+
+      - name: Salvar as conversões no repositório
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A assets galeria.json
+            git commit -m "Converte imagens e atualiza galeria [automático]"
+            git push
+          else
+            echo "Nada para converter."
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

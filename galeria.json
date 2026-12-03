@@ -1,0 +1,110 @@
+{
+  "gerado_em": "2026-12-03T23:44:48+00:00",
+  "categorias": [
+    {
+      "nome": "Pessoas",
+      "itens": [
+        {
+          "nome": "Casal chibi em terraço mediterrâneo",
+          "id": "Pessoas/Casal chibi em terraço mediterrâneo",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/capa.webp",
+            "w": 941,
+            "h": 1671
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/capa.webp",
+              "w": 941,
+              "h": 1671
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/foto-original.webp",
+              "w": 1080,
+              "h": 1920
+            }
+          ],
+          "info": ""
+        },
+        {
+          "nome": "Formatura Infantil com Dinossauro Azul",
+          "id": "Pessoas/Formatura Infantil com Dinossauro Azul",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/capa.webp",
+            "w": 1199,
+            "h": 1312
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/capa.webp",
+              "w": 1199,
+              "h": 1312
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/foto-original.webp",
+              "w": 1086,
+              "h": 1448
+            }
+          ],
+          "info": ""
+        },
+        {
+          "nome": "Retrato Familiar no Parque ensolarado",
+          "id": "Pessoas/Retrato Familiar no Parque ensolarado",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/capa.webp",
+            "w": 1212,
+            "h": 1297
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/capa.webp",
+              "w": 1212,
+              "h": 1297
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/foto-original.webp",
+              "w": 1069,
+              "h": 1199
+            }
+          ],
+          "info": ""
+        },
+        {
+          "nome": "Senhora Elegante no Café Aconchegante",
+          "id": "Pessoas/Senhora Elegante no Café Aconchegante",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/capa.webp",
+            "w": 1199,
+            "h": 1312
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/capa.webp",
+              "w": 1199,
+              "h": 1312
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/foto-original.webp",
+              "w": 1440,
+              "h": 1920
+            }
+          ],
+          "info": ""
+        }
+      ]
+    }
+  ]
+}

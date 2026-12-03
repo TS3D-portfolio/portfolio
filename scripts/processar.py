@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""
+Processa a pasta assets/ do portfólio TS3D.
+
+Estrutura esperada:
+    assets/<Categoria>/<Item>/  -> fotos, vídeos e info.md do item
+
+O que o script faz:
+  1. Converte JPG/PNG/HEIC/etc. para WebP (lado maior até 1920 px) e apaga o original.
+  2. Garante que cada item tenha um info.md (cria a partir do modelo).
+  3. Gera galeria.json, que o site lê para montar as categorias e os itens.
+
+Capa do item: arquivo chamado "capa" (ex.: capa.jpg). Sem ele, usa o arquivo com o
+mesmo nome da pasta; sem esse, a primeira foto em ordem alfabética.
+"""
+import json
+import re
+import sys
+import unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+try:  # fotos de iPhone (.heic)
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+except ImportError:
+    pass
+
+try:
+    import markdown
+except ImportError:
+    markdown = None
+
+RAIZ = Path(__file__).resolve().parent.parent
+ASSETS = RAIZ / "assets"
+SAIDA = RAIZ / "galeria.json"
+
+LADO_MAX = 1920
+QUALIDADE = 82
+EXT_CONVERTER = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif"}
+EXT_VIDEO = {".mp4", ".webm", ".mov", ".m4v"}
+
+MODELO_INFO = """# Informações da impressão
+
+<!-- Preencha o que quiser. Linhas deixadas em branco não aparecem no site. -->
+
+- **Material:**
+- **Impressora:**
+- **Altura:**
+- **Tempo de impressão:**
+- **Acabamento / pintura:**
+- **Data:**
+
+## Sobre a peça
+
+<!-- Escreva aqui a história do item, o pedido do cliente, detalhes do processo... -->
+"""
+
+
+def nfc(texto: str) -> str:
+    return unicodedata.normalize("NFC", texto)
+
+
+def nome_exibicao(nome_pasta: str) -> str:
+    """'01 - Nome da peça' -> 'Nome da peça' (o número só serve para ordenar)."""
+    return re.sub(r"^\d+\s*[-_.)]\s*", "", nfc(nome_pasta)).strip()
+
+
+def chave_ordem(caminho: Path):
+    return nfc(caminho.name).lower()
+
+
+def ignorar(caminho: Path) -> bool:
+    return caminho.name.startswith((".", "_"))
+
+
+def converter_imagem(arquivo: Path, pasta_item: Path) -> Path | None:
+    ext = arquivo.suffix.lower()
+    eh_capa = nfc(arquivo.stem).lower() == nfc(pasta_item.name).lower()
+    destino = arquivo.with_suffix(".webp")
+    if eh_capa and not any(p.stem.lower() == "capa" for p in pasta_item.iterdir() if p != arquivo):
+        destino = pasta_item / "capa.webp"
+
+    if ext == ".webp":
+        with Image.open(arquivo) as im:
+            if max(im.size) <= LADO_MAX and destino == arquivo:
+                return arquivo
+    try:
+        with Image.open(arquivo) as im:
+            im = ImageOps.exif_transpose(im)
+            im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+            im.thumbnail((LADO_MAX, LADO_MAX), Image.LANCZOS)
+            if destino.exists() and destino != arquivo:
+                destino = destino.with_name(f"{destino.stem}-{arquivo.suffix[1:].lower()}.webp")
+            im.save(destino, "WEBP", quality=QUALIDADE, method=6)  # sem EXIF/GPS
+    except Exception as erro:  # arquivo corrompido ou formato não suportado
+        print(f"  ! não consegui converter {arquivo}: {erro}", file=sys.stderr)
+        return None
+    if destino != arquivo:
+        arquivo.unlink()
+    print(f"  convertido: {arquivo.relative_to(RAIZ)} -> {destino.name}")
+    return destino
+
+
+def renderizar_info(arquivo: Path) -> str:
+    if not arquivo.exists():
+        return ""
+    texto = arquivo.read_text(encoding="utf-8")
+    texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
+    # remove campos vazios do tipo "- **Material:**"
+    texto = re.sub(r"(?m)^\s*[-*]\s*\*\*[^*]+:\*\*\s*$\n?", "", texto)
+    # remove títulos que ficaram sem conteúdo embaixo
+    blocos = re.split(r"(?m)^(?=#{1,6}\s)", texto)
+    texto = "".join(b for b in blocos if re.sub(r"(?m)^#{1,6}\s.*$", "", b).strip())
+    if not texto.strip():
+        return ""
+    if markdown:
+        return markdown.markdown(texto, extensions=["extra", "sane_lists"])
+    return "<p>" + texto.strip().replace("\n\n", "</p><p>") + "</p>"
+
+
+def tamanho(arquivo: Path):
+    try:
+        with Image.open(arquivo) as im:
+            return im.size
+    except Exception:
+        return None
+
+
+def url(caminho: Path) -> str:
+    return nfc(caminho.relative_to(RAIZ).as_posix())
+
+
+def processar_item(pasta_item: Path):
+    # 1) converte imagens
+    for arquivo in sorted(pasta_item.iterdir(), key=chave_ordem):
+        if arquivo.is_file() and not ignorar(arquivo):
+            if arquivo.suffix.lower() in EXT_CONVERTER or arquivo.suffix.lower() == ".webp":
+                converter_imagem(arquivo, pasta_item)
+
+    # 2) garante info.md
+    info = pasta_item / "info.md"
+    if not info.exists():
+        info.write_text(MODELO_INFO, encoding="utf-8")
+        print(f"  criado: {info.relative_to(RAIZ)}")
+
+    # 3) lista mídias
+    midias = []
+    for arquivo in sorted(pasta_item.iterdir(), key=chave_ordem):
+        if not arquivo.is_file() or ignorar(arquivo):
+            continue
+        ext = arquivo.suffix.lower()
+        if ext == ".webp":
+            tam = tamanho(arquivo)
+            midias.append({"tipo": "foto", "src": url(arquivo),
+                           "w": tam[0] if tam else None, "h": tam[1] if tam else None,
+                           "_stem": arquivo.stem.lower()})
+        elif ext in EXT_VIDEO:
+            midias.append({"tipo": "video", "src": url(arquivo), "_stem": arquivo.stem.lower()})
+    if not midias:
+        return None
+
+    capa = next((m for m in midias if m["_stem"] == "capa"), None) \
+        or next((m for m in midias if m["tipo"] == "foto"), midias[0])
+    midias.remove(capa)
+    midias.insert(0, capa)
+    for m in midias:
+        m.pop("_stem")
+
+    return {
+        "nome": nome_exibicao(pasta_item.name),
+        "id": nfc(f"{pasta_item.parent.name}/{pasta_item.name}"),
+        "capa": capa,
+        "midias": midias,
+        "info": renderizar_info(info),
+    }
+
+
+def main():
+    categorias = []
+    for pasta_cat in sorted((p for p in ASSETS.iterdir() if p.is_dir() and not ignorar(p)), key=chave_ordem):
+        print(f"[{nfc(pasta_cat.name)}]")
+        itens = []
+        for pasta_item in sorted((p for p in pasta_cat.iterdir() if p.is_dir() and not ignorar(p)), key=chave_ordem):
+            item = processar_item(pasta_item)
+            if item:
+                itens.append(item)
+        if itens:
+            categorias.append({"nome": nome_exibicao(pasta_cat.name), "itens": itens})
+
+    dados = {"gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "categorias": categorias}
+    novo = json.dumps(dados, ensure_ascii=False, indent=2)
+    if SAIDA.exists():  # não reescreve só por causa da data
+        antigo = json.loads(SAIDA.read_text(encoding="utf-8"))
+        if antigo.get("categorias") == categorias:
+            print("galeria.json sem mudanças")
+            return
+    SAIDA.write_text(novo + "\n", encoding="utf-8")
+    print(f"galeria.json: {len(categorias)} categoria(s), {sum(len(c['itens']) for c in categorias)} item(ns)")
+
+
+if __name__ == "__main__":
+    main()

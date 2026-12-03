@@ -32,51 +32,23 @@
           <p class="eyebrow">GALERIA</p>
           <h2>Meus trabalhos</h2>
         </div>
-        <p class="hint">Fotos e vídeos de projetos e peças.</p>
+        <p class="hint">Clique em um trabalho para ver todas as fotos e detalhes.</p>
       </div>
 
-      <div class="gallery">
-        <!-- FOTO: salve os arquivos em assets/fotos/ e use este modelo:
-        <article class="work-card">
-          <button class="media-button" type="button" data-full="assets/fotos/nome-da-foto.jpg"
-                  aria-label="Ampliar foto: Nome do projeto">
-            <img src="assets/fotos/nome-da-foto.jpg" alt="Descrição da peça ou projeto" loading="lazy">
-          </button>
-          <div class="work-info">
-            <h3>Nome do projeto</h3>
-            <p>Breve descrição do trabalho.</p>
-          </div>
-        </article>
-        -->
-
-        <!-- Esta imagem já existe no repositório; mantive o caminho atual para não quebrá-la. -->
-        <article class="work-card">
-          <button class="media-button" type="button"
-                  data-full="assets/senhora-elegante-cafe.webp"
-                  aria-label="Ampliar foto: Senhora Elegante no Café Aconchegante">
-            <img src="assets/senhora-elegante-cafe.webp" width="1000" height="1094" loading="lazy"
-                 alt="Caricatura 3D de uma senhora de vestido verde-água bordado, segurando uma bolsa dourada, em um café">
-          </button>
-          <div class="work-info">
-            <h3>Senhora Elegante no Café Aconchegante</h3>
-            <p>Caricatura 3D criada a partir de uma fotografia.</p>
-          </div>
-        </article>
-
-        <!-- VÍDEO: salve os arquivos em assets/videos/ e use este modelo:
-        <article class="work-card">
-          <video controls playsinline preload="metadata" poster="assets/miniaturas/nome-do-video.jpg">
-            <source src="assets/videos/nome-do-video.mp4" type="video/mp4">
-            Seu navegador não conseguiu reproduzir este vídeo.
-          </video>
-          <div class="work-info">
-            <h3>Nome do projeto</h3>
-            <p>Breve descrição do vídeo.</p>
-          </div>
-        </article>
-        -->
+      <div id="categorias" class="categorias" aria-live="polite">
+        <p class="status">Carregando trabalhos…</p>
       </div>
-      <p class="gallery-note">Novos trabalhos serão adicionados em breve.</p>
+    </section>
+
+    <!-- Página de um item: preenchida pelo app.js quando o endereço é #/Categoria/Item -->
+    <section class="section item-view" id="item-view" hidden>
+      <a class="voltar" href="#trabalhos">← Voltar aos trabalhos</a>
+      <p class="eyebrow" id="item-categoria"></p>
+      <h2 id="item-nome"></h2>
+      <div class="item-layout">
+        <div class="item-midias" id="item-midias"></div>
+        <aside class="item-info" id="item-info" hidden></aside>
+      </div>
     </section>
 
     <section class="section about" id="sobre">
@@ -97,35 +69,14 @@
     <p>Fotografias, vídeos e criações autorais. Reprodução somente com autorização.</p>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Visualização ampliada da imagem">
-    <button class="lightbox-close" type="button" aria-label="Fechar imagem">×</button>
-    <img src="" alt="">
+  <dialog class="lightbox" id="lightbox" aria-label="Visualização ampliada">
+    <button class="lightbox-close" type="button" aria-label="Fechar">×</button>
+    <button class="lightbox-nav anterior" type="button" aria-label="Anterior">‹</button>
+    <div class="lightbox-conteudo"></div>
+    <button class="lightbox-nav proximo" type="button" aria-label="Próxima">›</button>
+    <p class="lightbox-contador"></p>
   </dialog>
 
-  <script>
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImage = lightbox.querySelector('img');
-
-    document.querySelectorAll('.media-button').forEach((button) => {
-      button.addEventListener('click', () => {
-        const thumbnail = button.querySelector('img');
-        lightboxImage.src = button.dataset.full;
-        lightboxImage.alt = thumbnail.alt;
-        lightbox.showModal();
-      });
-    });
-
-    lightbox.querySelector('.lightbox-close').addEventListener('click', () => {
-      lightbox.close();
-    });
-
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) lightbox.close();
-    });
-
-    lightbox.addEventListener('close', () => {
-      lightboxImage.src = '';
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
