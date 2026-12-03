@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-03T23:48:47+00:00",
+  "gerado_em": "2026-12-03T23:49:58+00:00",
   "categorias": [
     {
       "nome": "Pessoas",
@@ -100,30 +100,6 @@
               "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/foto-original.webp",
               "w": 1440,
               "h": 1920
-            }
-          ],
-          "info": ""
-        }
-      ]
-    },
-    {
-      "nome": "Teste",
-      "itens": [
-        {
-          "nome": "Item teste",
-          "id": "Teste/Item teste",
-          "capa": {
-            "tipo": "foto",
-            "src": "assets/Teste/Item teste/foto.webp",
-            "w": 1920,
-            "h": 1280
-          },
-          "midias": [
-            {
-              "tipo": "foto",
-              "src": "assets/Teste/Item teste/foto.webp",
-              "w": 1920,
-              "h": 1280
             }
           ],
           "info": ""
