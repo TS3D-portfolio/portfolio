@@ -25,19 +25,48 @@ function criar(tag, classe, texto) {
   return el;
 }
 
-function criarMidia(midia, { miniatura = false, alt = '' } = {}) {
+// modo: 'miniatura' (estático, para cards), 'gif' (roda sozinho, mudo, em loop) ou 'completo' (lightbox, com controles)
+function urlYoutube(id, controles) {
+  const p = new URLSearchParams({
+    autoplay: 1, mute: 1, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1,
+    controls: controles ? 1 : 0, disablekb: controles ? 0 : 1,
+  });
+  return `https://www.youtube-nocookie.com/embed/${id}?${p}`;
+}
+
+function criarMidia(midia, { modo = 'miniatura', alt = '' } = {}) {
+  if (midia.tipo === 'youtube') {
+    if (modo === 'miniatura') {
+      const img = document.createElement('img');
+      img.src = `https://i.ytimg.com/vi/${midia.id}/hqdefault.jpg`;
+      img.alt = alt;
+      img.loading = 'lazy';
+      return img;
+    }
+    const f = document.createElement('iframe');
+    f.src = urlYoutube(midia.id, modo === 'completo');
+    f.title = alt || 'Vídeo';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.loading = modo === 'gif' ? 'lazy' : 'eager';
+    f.className = midia.vertical ? 'yt vertical' : 'yt horizontal';
+    return f;
+  }
   if (midia.tipo === 'video') {
     const v = document.createElement('video');
-    v.src = urlDe(midia.src) + (miniatura ? '#t=0.5' : '');
+    v.src = urlDe(midia.src);
     v.preload = 'metadata';
     v.playsInline = true;
-    if (miniatura) { v.muted = true; } else { v.controls = true; v.autoplay = true; }
+    v.muted = true;
+    if (modo === 'gif') { v.autoplay = true; v.loop = true; }
+    if (modo === 'miniatura') v.src += '#t=0.5';
+    if (modo === 'completo') { v.controls = true; v.autoplay = true; v.loop = true; }
     return v;
   }
   const img = document.createElement('img');
   img.src = urlDe(midia.src);
   img.alt = alt;
-  if (miniatura) img.loading = 'lazy';
+  if (modo !== 'completo') img.loading = 'lazy';
   if (midia.w && midia.h) { img.width = midia.w; img.height = midia.h; }
   return img;
 }
@@ -79,8 +108,8 @@ function montarHome() {
       const card = criar('a', 'card');
       card.href = rotaDe(item.id);
       const capa = criar('div', 'card-capa');
-      capa.append(criarMidia(item.capa, { miniatura: true, alt: item.nome }));
-      if (item.capa.tipo === 'video') capa.append(criar('span', 'play', '▶'));
+      capa.append(criarMidia(item.capa, { alt: item.nome }));
+      if (item.capa.tipo !== 'foto') capa.append(criar('span', 'play', '▶'));
       card.append(capa, criar('h4', 'card-nome', item.nome), criar('p', 'card-qtd', contarMidias(item)));
       linha.append(card);
     });
@@ -111,15 +140,39 @@ function mostrarItem(item) {
 
   const elMidias = document.getElementById('item-midias');
   elMidias.innerHTML = '';
-  item.midias.forEach((midia, i) => {
-    const btn = criar('button', 'miniatura' + (i === 0 ? ' destaque' : ''));
-    btn.type = 'button';
-    btn.setAttribute('aria-label', `Ampliar ${midia.tipo === 'video' ? 'vídeo' : 'foto'} ${i + 1} de ${item.midias.length}`);
-    btn.append(criarMidia(midia, { miniatura: true, alt: `${item.nome} — ${i + 1}` }));
-    if (midia.tipo === 'video') btn.append(criar('span', 'play', '▶'));
-    btn.addEventListener('click', () => abrirLightbox(item.midias, i, item.nome));
-    elMidias.append(btn);
-  });
+  const total = item.midias.length;
+  const ehVideo = (m) => m.tipo !== 'foto';
+
+  const bloco = (midia, i, classe, modo) => {
+    const el = criar('div', `bloco ${classe}`);
+    const alt = `${item.nome} — ${i + 1}`;
+    el.append(criarMidia(midia, { modo, alt }));
+    const abrir = criar('button', 'abrir');
+    abrir.type = 'button';
+    abrir.setAttribute('aria-label', `Ampliar ${ehVideo(midia) ? 'vídeo' : 'foto'} ${i + 1} de ${total}`);
+    abrir.addEventListener('click', () => abrirLightbox(item.midias, i, item.nome));
+    el.append(abrir);
+    return el;
+  };
+
+  // 1) destaque
+  elMidias.append(bloco(item.midias[0], 0, 'destaque', ehVideo(item.midias[0]) ? 'gif' : 'miniatura'));
+
+  // 2) faixa de vídeos rodando como GIF
+  const videos = item.midias.map((m, i) => [m, i]).filter(([m, i]) => i > 0 && ehVideo(m));
+  if (videos.length) {
+    const faixa = criar('div', 'faixa-videos');
+    videos.forEach(([m, i]) => faixa.append(bloco(m, i, 'video-tile', 'gif')));
+    elMidias.append(faixa);
+  }
+
+  // 3) grade com as demais fotos
+  const fotos = item.midias.map((m, i) => [m, i]).filter(([m, i]) => i > 0 && !ehVideo(m));
+  if (fotos.length) {
+    const grade = criar('div', 'grade-fotos');
+    fotos.forEach(([m, i]) => grade.append(bloco(m, i, 'miniatura', 'miniatura')));
+    elMidias.append(grade);
+  }
 
   const elInfo = document.getElementById('item-info');
   elInfo.innerHTML = item.info || '';
@@ -162,7 +215,7 @@ function mostrarNoLightbox(indice) {
   indiceAtual = (indice + total) % total;
   const midia = midiasAbertas[indiceAtual];
   lbConteudo.innerHTML = '';
-  lbConteudo.append(criarMidia(midia, { alt: midia.alt }));
+  lbConteudo.append(criarMidia(midia, { modo: 'completo', alt: midia.alt }));
   lbContador.textContent = total > 1 ? `${indiceAtual + 1} / ${total}` : '';
   lightbox.classList.toggle('unica', total < 2);
 }

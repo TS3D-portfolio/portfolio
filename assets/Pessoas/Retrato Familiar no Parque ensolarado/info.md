@@ -36,6 +36,12 @@
 - **Prazo de produção:**
 - **Data de entrega:**
 
+## Vídeos
+
+<!-- Cole um link do YouTube por linha (Shorts ou vídeo normal). Eles rodam sozinhos, em loop e sem som, como um GIF.
+- https://youtube.com/shorts/XXXXXXXXXXX
+-->
+
 ## Sobre a peça
 
 <!-- Texto livre: o pedido do cliente, a história, desafios, detalhes que chamam atenção. -->

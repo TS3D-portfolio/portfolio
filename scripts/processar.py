@@ -80,6 +80,12 @@ MODELO_INFO = """<!--
 - **Prazo de produção:**
 - **Data de entrega:**
 
+## Vídeos
+
+<!-- Cole um link do YouTube por linha (Shorts ou vídeo normal). Eles rodam sozinhos, em loop e sem som, como um GIF.
+- https://youtube.com/shorts/XXXXXXXXXXX
+-->
+
 ## Sobre a peça
 
 <!-- Texto livre: o pedido do cliente, a história, desafios, detalhes que chamam atenção. -->
@@ -131,11 +137,31 @@ def converter_imagem(arquivo: Path, pasta_item: Path) -> Path | None:
     return destino
 
 
-def renderizar_info(arquivo: Path) -> str:
+RE_YOUTUBE = re.compile(
+    r"https?://(?:www\.|m\.)?(?:youtube\.com/(?:shorts/|watch\?(?:\S*?&)?v=|embed/|live/)|youtu\.be/)([\w-]{11})\S*")
+
+
+def ler_info(arquivo: Path) -> str:
     if not arquivo.exists():
         return ""
-    texto = arquivo.read_text(encoding="utf-8")
-    texto = re.sub(r"<!--.*?-->", "", texto, flags=re.S)
+    return re.sub(r"<!--.*?-->", "", arquivo.read_text(encoding="utf-8"), flags=re.S)
+
+
+def videos_youtube(texto: str) -> list[dict]:
+    vistos, videos = set(), []
+    for m in RE_YOUTUBE.finditer(texto):
+        vid = m.group(1)
+        if vid not in vistos:
+            vistos.add(vid)
+            videos.append({"tipo": "youtube", "id": vid, "vertical": "/shorts/" in m.group(0)})
+    return videos
+
+
+def renderizar_info(arquivo: Path) -> str:
+    texto = ler_info(arquivo)
+    # links do YouTube viram vídeos na galeria, não texto
+    texto = re.sub(r"(?m)^\s*[-*]?\s*" + RE_YOUTUBE.pattern + r"\s*$\n?", "", texto)
+    texto = RE_YOUTUBE.sub("", texto)
     # remove campos vazios do tipo "- **Material:**"
     texto = re.sub(r"(?m)^\s*[-*]\s*\*\*[^*]+:\*\*\s*$\n?", "", texto)
     # remove títulos que ficaram sem conteúdo embaixo
@@ -186,15 +212,21 @@ def processar_item(pasta_item: Path):
                            "_stem": arquivo.stem.lower()})
         elif ext in EXT_VIDEO:
             midias.append({"tipo": "video", "src": url(arquivo), "_stem": arquivo.stem.lower()})
-    if not midias:
+    youtube = videos_youtube(ler_info(info))
+    if not midias and not youtube:
         return None
 
-    capa = next((m for m in midias if m["_stem"] == "capa"), None) \
-        or next((m for m in midias if m["tipo"] == "foto"), midias[0])
-    midias.remove(capa)
-    midias.insert(0, capa)
-    for m in midias:
-        m.pop("_stem")
+    if midias:
+        capa = next((m for m in midias if m["_stem"] == "capa"), None) \
+            or next((m for m in midias if m["tipo"] == "foto"), midias[0])
+        midias.remove(capa)
+        midias.insert(0, capa)
+        for m in midias:
+            m.pop("_stem")
+        midias[1:1] = youtube
+    else:  # item só com vídeos do YouTube
+        midias = youtube
+        capa = youtube[0]
 
     return {
         "nome": nome_exibicao(pasta_item.name),
