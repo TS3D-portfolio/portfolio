@@ -42,20 +42,47 @@ QUALIDADE = 82
 EXT_CONVERTER = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif"}
 EXT_VIDEO = {".mp4", ".webm", ".mov", ".m4v"}
 
-MODELO_INFO = """# Informações da impressão
+MODELO_INFO = """<!--
+  Informações deste item. Preencha depois dos dois-pontos.
+  Campo deixado em branco NÃO aparece no site; seção sem nenhum campo preenchido também some.
+  Exemplo:  - **Peso:** 120 g
+-->
 
-<!-- Preencha o que quiser. Linhas deixadas em branco não aparecem no site. -->
+## Peça
 
-- **Material:**
-- **Impressora:**
+- **Tipo:** <!-- ex.: miniatura personalizada, action figure, peça funcional -->
 - **Altura:**
+- **Dimensões (A × L × P):**
+- **Peso:**
+- **Escala:**
+- **Partes / montagem:** <!-- ex.: peça única, 3 partes coladas, base removível -->
+
+## Impressão
+
+- **Tecnologia:** <!-- Resina (SLA/MSLA) ou Filamento (FDM) -->
+- **Impressora:**
+- **Material:** <!-- ex.: resina 8K cinza, PLA, PETG -->
+- **Cor do material:**
+- **Altura de camada:**
 - **Tempo de impressão:**
-- **Acabamento / pintura:**
-- **Data:**
+- **Material gasto:** <!-- ex.: 85 ml de resina, 60 g de filamento -->
+
+## Acabamento
+
+- **Pós-processamento:** <!-- ex.: lavagem, cura UV, lixamento, primer -->
+- **Pintura:** <!-- ex.: aerógrafo + pincel, acrílica, sem pintura -->
+- **Proteção / verniz:**
+- **Tempo de acabamento:**
+
+## Projeto
+
+- **Origem do modelo:** <!-- ex.: criado a partir de foto, modelo próprio, licenciado -->
+- **Prazo de produção:**
+- **Data de entrega:**
 
 ## Sobre a peça
 
-<!-- Escreva aqui a história do item, o pedido do cliente, detalhes do processo... -->
+<!-- Texto livre: o pedido do cliente, a história, desafios, detalhes que chamam atenção. -->
 """
 
 
