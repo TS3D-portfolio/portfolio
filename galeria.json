@@ -1,6 +1,30 @@
 {
-  "gerado_em": "2026-12-04T01:30:34+00:00",
+  "gerado_em": "2026-12-06T14:47:29+00:00",
   "categorias": [
+    {
+      "nome": "Diversos",
+      "itens": [
+        {
+          "nome": "Troféu DNA",
+          "id": "Diversos/Troféu DNA",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Diversos/Troféu DNA/Troféu Dourado da Ciência e Dedicação.webp",
+            "w": 1199,
+            "h": 1312
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Diversos/Troféu DNA/Troféu Dourado da Ciência e Dedicação.webp",
+              "w": 1199,
+              "h": 1312
+            }
+          ],
+          "info": ""
+        }
+      ]
+    },
     {
       "nome": "Pessoas",
       "itens": [
@@ -55,6 +79,25 @@
           "info": ""
         },
         {
+          "nome": "Retrato Elegante entre Flores e Balões",
+          "id": "Pessoas/Retrato Elegante entre Flores e Balões",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Retrato Elegante entre Flores e Balões/capa.webp",
+            "w": 1199,
+            "h": 1312
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato Elegante entre Flores e Balões/capa.webp",
+              "w": 1199,
+              "h": 1312
+            }
+          ],
+          "info": ""
+        },
+        {
           "nome": "Retrato Familiar no Parque ensolarado",
           "id": "Pessoas/Retrato Familiar no Parque ensolarado",
           "capa": {
@@ -100,6 +143,30 @@
               "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/foto-original.webp",
               "w": 1440,
               "h": 1920
+            }
+          ],
+          "info": ""
+        }
+      ]
+    },
+    {
+      "nome": "Temáticos",
+      "itens": [
+        {
+          "nome": "GTA",
+          "id": "Temáticos/GTA",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Temáticos/GTA/Diorama de Ação em Alta Definição.webp",
+            "w": 1396,
+            "h": 1127
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Temáticos/GTA/Diorama de Ação em Alta Definição.webp",
+              "w": 1396,
+              "h": 1127
             }
           ],
           "info": ""
