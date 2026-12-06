@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-06T14:47:29+00:00",
+  "gerado_em": "2026-12-06T18:11:13+00:00",
   "categorias": [
     {
       "nome": "Diversos",
@@ -74,25 +74,6 @@
               "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/foto-original.webp",
               "w": 1086,
               "h": 1448
-            }
-          ],
-          "info": ""
-        },
-        {
-          "nome": "Retrato Elegante entre Flores e Balões",
-          "id": "Pessoas/Retrato Elegante entre Flores e Balões",
-          "capa": {
-            "tipo": "foto",
-            "src": "assets/Pessoas/Retrato Elegante entre Flores e Balões/capa.webp",
-            "w": 1199,
-            "h": 1312
-          },
-          "midias": [
-            {
-              "tipo": "foto",
-              "src": "assets/Pessoas/Retrato Elegante entre Flores e Balões/capa.webp",
-              "w": 1199,
-              "h": 1312
             }
           ],
           "info": ""
