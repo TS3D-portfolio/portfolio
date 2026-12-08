@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T01:56:34+00:00",
+  "gerado_em": "2026-12-08T02:08:36+00:00",
   "categorias": [
     {
       "nome": "Diversos",
@@ -36,33 +36,33 @@
           "capa": {
             "tipo": "foto",
             "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/1.webp",
-            "w": 941,
-            "h": 1671
+            "w": 633,
+            "h": 1125
           },
           "real": {
             "tipo": "foto",
             "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
-            "w": 579,
-            "h": 1030
+            "w": 941,
+            "h": 1671
           },
           "midias": [
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/1.webp",
+              "w": 633,
+              "h": 1125
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
               "w": 941,
               "h": 1671
             },
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
+              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/3.webp",
               "w": 579,
               "h": 1030
-            },
-            {
-              "tipo": "foto",
-              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/1-jpeg.webp",
-              "w": 633,
-              "h": 1125
             }
           ],
           "campos": [
