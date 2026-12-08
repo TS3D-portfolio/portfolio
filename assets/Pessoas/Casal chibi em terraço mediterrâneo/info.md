@@ -7,28 +7,28 @@
 ## Peça
 
 - **Tipo:** <!-- ex.: miniatura personalizada, action figure, peça funcional -->
-- **Altura:**
+- **Altura:** 18cm
 - **Dimensões (A × L × P):**
-- **Peso:**
+- **Peso:** 85g
 - **Escala:**
 - **Partes / montagem:** <!-- ex.: peça única, 3 partes coladas, base removível -->
 
 ## Impressão
 
-- **Tecnologia:** <!-- Resina (SLA/MSLA) ou Filamento (FDM) -->
-- **Impressora:**
-- **Material:** <!-- ex.: resina 8K cinza, PLA, PETG -->
+- **Tecnologia:** Filamento<!-- Resina (SLA/MSLA) ou Filamento (FDM) -->
+- **Impressora:** Creality K2
+- **Material:** PLA<!-- ex.: resina 8K cinza, PLA, PETG -->
 - **Cor do material:**
-- **Altura de camada:**
-- **Tempo de impressão:**
+- **Altura de camada:** 0,2mm
+- **Tempo de impressão:** 8h55min
 - **Material gasto:** <!-- ex.: 85 ml de resina, 60 g de filamento -->
 
 ## Acabamento
 
 - **Pós-processamento:** <!-- ex.: lavagem, cura UV, lixamento, primer -->
-- **Pintura:** <!-- ex.: aerógrafo + pincel, acrílica, sem pintura -->
-- **Proteção / verniz:**
-- **Tempo de acabamento:**
+- **Pintura:** Pincel PVA + tinta acrília<!-- ex.: aerógrafo + pincel, acrílica, sem pintura -->
+- **Proteção / verniz:** sim
+- **Tempo de acabamento:** 3h
 
 ## Projeto
 
