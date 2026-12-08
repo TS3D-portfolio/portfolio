@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-06T18:11:13+00:00",
+  "gerado_em": "2026-12-08T01:12:57+00:00",
   "categorias": [
     {
       "nome": "Diversos",
@@ -13,6 +13,7 @@
             "w": 1199,
             "h": 1312
           },
+          "real": null,
           "midias": [
             {
               "tipo": "foto",
@@ -21,6 +22,7 @@
               "h": 1312
             }
           ],
+          "campos": [],
           "info": ""
         }
       ]
@@ -33,24 +35,31 @@
           "id": "Pessoas/Casal chibi em terraço mediterrâneo",
           "capa": {
             "tipo": "foto",
-            "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/capa.webp",
+            "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/1.webp",
             "w": 941,
             "h": 1671
+          },
+          "real": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
+            "w": 1080,
+            "h": 1920
           },
           "midias": [
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/capa.webp",
+              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/1.webp",
               "w": 941,
               "h": 1671
             },
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/foto-original.webp",
+              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
               "w": 1080,
               "h": 1920
             }
           ],
+          "campos": [],
           "info": ""
         },
         {
@@ -58,24 +67,31 @@
           "id": "Pessoas/Formatura Infantil com Dinossauro Azul",
           "capa": {
             "tipo": "foto",
-            "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/capa.webp",
+            "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/1.webp",
             "w": 1199,
             "h": 1312
+          },
+          "real": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/2.webp",
+            "w": 1086,
+            "h": 1448
           },
           "midias": [
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/capa.webp",
+              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/1.webp",
               "w": 1199,
               "h": 1312
             },
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/foto-original.webp",
+              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/2.webp",
               "w": 1086,
               "h": 1448
             }
           ],
+          "campos": [],
           "info": ""
         },
         {
@@ -83,24 +99,31 @@
           "id": "Pessoas/Retrato Familiar no Parque ensolarado",
           "capa": {
             "tipo": "foto",
-            "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/capa.webp",
+            "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/1.webp",
             "w": 1212,
             "h": 1297
+          },
+          "real": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/2.webp",
+            "w": 1069,
+            "h": 1199
           },
           "midias": [
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/capa.webp",
+              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/1.webp",
               "w": 1212,
               "h": 1297
             },
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/foto-original.webp",
+              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/2.webp",
               "w": 1069,
               "h": 1199
             }
           ],
+          "campos": [],
           "info": ""
         },
         {
@@ -108,24 +131,31 @@
           "id": "Pessoas/Senhora Elegante no Café Aconchegante",
           "capa": {
             "tipo": "foto",
-            "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/capa.webp",
+            "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/1.webp",
             "w": 1199,
             "h": 1312
+          },
+          "real": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/2.webp",
+            "w": 1440,
+            "h": 1920
           },
           "midias": [
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/capa.webp",
+              "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/1.webp",
               "w": 1199,
               "h": 1312
             },
             {
               "tipo": "foto",
-              "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/foto-original.webp",
+              "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/2.webp",
               "w": 1440,
               "h": 1920
             }
           ],
+          "campos": [],
           "info": ""
         }
       ]
@@ -142,14 +172,28 @@
             "w": 1396,
             "h": 1127
           },
+          "real": null,
           "midias": [
             {
               "tipo": "foto",
               "src": "assets/Temáticos/GTA/Diorama de Ação em Alta Definição.webp",
               "w": 1396,
               "h": 1127
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Temáticos/GTA/jASONElUCIAgta6.1.webp",
+              "w": 1173,
+              "h": 1600
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Temáticos/GTA/JasoneLuciaGTA6.webp",
+              "w": 1170,
+              "h": 1150
             }
           ],
+          "campos": [],
           "info": ""
         }
       ]

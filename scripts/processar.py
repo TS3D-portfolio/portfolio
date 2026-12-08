@@ -10,8 +10,11 @@ O que o script faz:
   2. Garante que cada item tenha um info.md (cria a partir do modelo).
   3. Gera galeria.json, que o site lê para montar as categorias e os itens.
 
-Capa do item: arquivo chamado "capa" (ex.: capa.jpg). Sem ele, usa o arquivo com o
-mesmo nome da pasta; sem esse, a primeira foto em ordem alfabética.
+Nomes especiais dentro de cada item:
+  1.*  -> foto principal da peça (aparece grande no card e na página)
+  2.*  -> foto real de referência (aparece pequena, sobreposta à principal)
+  demais arquivos -> fotos e vídeos do processo, com qualquer nome
+Sem "1", vale "capa", depois o arquivo com o nome da pasta, depois a primeira foto.
 """
 import json
 import re
@@ -113,8 +116,8 @@ def converter_imagem(arquivo: Path, pasta_item: Path) -> Path | None:
     ext = arquivo.suffix.lower()
     eh_capa = nfc(arquivo.stem).lower() == nfc(pasta_item.name).lower()
     destino = arquivo.with_suffix(".webp")
-    if eh_capa and not any(p.stem.lower() == "capa" for p in pasta_item.iterdir() if p != arquivo):
-        destino = pasta_item / "capa.webp"
+    if eh_capa and not any(p.stem.lower() in ("1", "capa") for p in pasta_item.iterdir() if p != arquivo):
+        destino = pasta_item / "1.webp"
 
     if ext == ".webp":
         with Image.open(arquivo) as im:
@@ -216,14 +219,20 @@ def processar_item(pasta_item: Path):
     if not midias and not youtube:
         return None
 
+    real = None
     if midias:
-        capa = next((m for m in midias if m["_stem"] == "capa"), None) \
+        por_nome = lambda *nomes: next((m for n in nomes for m in midias if m["_stem"] == n), None)
+        capa = por_nome("1", "capa", nfc(pasta_item.name).lower()) \
             or next((m for m in midias if m["tipo"] == "foto"), midias[0])
         midias.remove(capa)
-        midias.insert(0, capa)
+        real = por_nome("2", "foto-original")
+        if real and real["tipo"] == "foto":
+            midias.remove(real)
+        else:
+            real = None
+        midias[0:0] = [capa] + ([real] if real else []) + youtube
         for m in midias:
-            m.pop("_stem")
-        midias[1:1] = youtube
+            m.pop("_stem", None)
     else:  # item só com vídeos do YouTube
         midias = youtube
         capa = youtube[0]
@@ -232,9 +241,20 @@ def processar_item(pasta_item: Path):
         "nome": nome_exibicao(pasta_item.name),
         "id": nfc(f"{pasta_item.parent.name}/{pasta_item.name}"),
         "capa": capa,
+        "real": real,
         "midias": midias,
+        "campos": campos_info(info),
         "info": renderizar_info(info),
     }
+
+
+def campos_info(arquivo: Path) -> list[dict]:
+    """Campos preenchidos do tipo '- **Material:** Resina', para a ficha resumida."""
+    campos = []
+    for rotulo, valor in re.findall(r"(?m)^\s*[-*]\s*\*\*([^*]+?):\*\*[ \t]*(\S.*?)\s*$", ler_info(arquivo)):
+        if not RE_YOUTUBE.search(valor):
+            campos.append({"rotulo": rotulo.strip(), "valor": valor.strip()})
+    return campos
 
 
 def main():

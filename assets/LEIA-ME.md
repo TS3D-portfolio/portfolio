@@ -7,9 +7,10 @@ Cada **subpasta** é um **item** (um card). O nome da subpasta é o nome que apa
 assets/
 ├── Pessoas/                      ← categoria
 │   └── Senhora Elegante no Café/ ← item
-│       ├── capa.jpg              ← foto que aparece no card
-│       ├── foto-original.jpg     ← demais fotos/vídeos (histórico)
-│       ├── impressao.mp4
+│       ├── 1.jpg                 ← foto principal da peça (grande no card)
+│       ├── 2.jpg                 ← foto real que deu origem (pequena, sobreposta)
+│       ├── IMG_4521.jpg          ← demais fotos/vídeos do processo, qualquer nome
+│       ├── VID_0032.mp4
 │       └── info.md               ← informações da impressão
 └── Objetos/
     └── 01 - Vaso geométrico/
@@ -26,10 +27,12 @@ assets/
 
 ## Regras
 
-- **Capa:** a foto chamada `capa` (ex.: `capa.jpg`). Sem ela, vale a foto com o mesmo
-  nome da pasta; sem essa, a primeira em ordem alfabética.
-- **Ordem das fotos** dentro do item: capa primeiro, depois ordem alfabética
-  (use `1-...`, `2-...` se quiser controlar).
+- **`1`** = foto principal da peça. Sem ela, vale a foto com o mesmo nome da pasta;
+  sem essa, a primeira em ordem alfabética.
+- **`2`** = foto real (a que o cliente mandou). Aparece pequena, sobreposta à `1`.
+  É opcional: sem ela, o card mostra só a peça.
+- **Demais arquivos:** qualquer nome. Aparecem depois, em ordem alfabética.
+- **Vídeos do YouTube:** cole os links na seção `## Vídeos` do `info.md`.
 - **Ordem dos itens e categorias:** alfabética. Para escolher a ordem, comece o nome com
   número: `01 - Vaso`. O número não aparece no site.
 - **info.md:** preencha só os campos que quiser; campos em branco não aparecem.
