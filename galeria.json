@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T02:08:36+00:00",
+  "gerado_em": "2026-12-08T02:12:05+00:00",
   "categorias": [
     {
       "nome": "Diversos",
@@ -307,23 +307,28 @@
           "id": "Temáticos/GTA",
           "capa": {
             "tipo": "foto",
-            "src": "assets/Temáticos/GTA/Diorama de Ação em Alta Definição.webp",
+            "src": "assets/Temáticos/GTA/1.webp",
+            "w": 1173,
+            "h": 1600
+          },
+          "real": {
+            "tipo": "foto",
+            "src": "assets/Temáticos/GTA/2.webp",
             "w": 1396,
             "h": 1127
           },
-          "real": null,
           "midias": [
             {
               "tipo": "foto",
-              "src": "assets/Temáticos/GTA/Diorama de Ação em Alta Definição.webp",
-              "w": 1396,
-              "h": 1127
+              "src": "assets/Temáticos/GTA/1.webp",
+              "w": 1173,
+              "h": 1600
             },
             {
               "tipo": "foto",
-              "src": "assets/Temáticos/GTA/jASONElUCIAgta6.1.webp",
-              "w": 1173,
-              "h": 1600
+              "src": "assets/Temáticos/GTA/2.webp",
+              "w": 1396,
+              "h": 1127
             },
             {
               "tipo": "foto",
@@ -332,8 +337,33 @@
               "h": 1150
             }
           ],
-          "campos": [],
-          "info": ""
+          "campos": [
+            {
+              "rotulo": "Altura",
+              "valor": "15cm"
+            },
+            {
+              "rotulo": "Impressora",
+              "valor": "Creality Hi e Creality K2"
+            },
+            {
+              "rotulo": "Material",
+              "valor": "PLA e PETG"
+            },
+            {
+              "rotulo": "Altura de camada",
+              "valor": "0,12mm"
+            },
+            {
+              "rotulo": "Tempo de impressão",
+              "valor": "14h10"
+            },
+            {
+              "rotulo": "Material gasto",
+              "valor": "80g"
+            }
+          ],
+          "info": "<h2>Peça</h2>\n<ul>\n<li><strong>Altura:</strong> 15cm</li>\n</ul>\n<h2>Impressão</h2>\n<ul>\n<li><strong>Impressora:</strong> Creality Hi e Creality K2</li>\n<li><strong>Material:</strong> PLA e PETG</li>\n<li><strong>Altura de camada:</strong> 0,12mm</li>\n<li><strong>Tempo de impressão:</strong> 14h10</li>\n<li><strong>Material gasto:</strong> 80g</li>\n</ul>"
         }
       ]
     }
