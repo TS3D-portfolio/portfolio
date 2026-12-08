@@ -128,8 +128,7 @@ def converter_imagem(arquivo: Path, pasta_item: Path) -> Path | None:
             im = ImageOps.exif_transpose(im)
             im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
             im.thumbnail((LADO_MAX, LADO_MAX), Image.LANCZOS)
-            if destino.exists() and destino != arquivo:
-                destino = destino.with_name(f"{destino.stem}-{arquivo.suffix[1:].lower()}.webp")
+            # mesmo nome de uma foto já convertida = substituição (ex.: subir um novo 1.jpg)
             im.save(destino, "WEBP", quality=QUALIDADE, method=6)  # sem EXIF/GPS
     except Exception as erro:  # arquivo corrompido ou formato não suportado
         print(f"  ! não consegui converter {arquivo}: {erro}", file=sys.stderr)
