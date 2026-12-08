@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T16:28:36+00:00",
+  "gerado_em": "2026-12-08T16:30:52+00:00",
   "categorias": [
     {
       "nome": "Diversos",
@@ -57,6 +57,12 @@
               "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
               "w": 941,
               "h": 1671
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/3.webp",
+              "w": 579,
+              "h": 1030
             }
           ],
           "campos": [
@@ -151,6 +157,12 @@
               "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/2.webp",
               "w": 1199,
               "h": 1312
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/3.webp",
+              "w": 1086,
+              "h": 1448
             }
           ],
           "campos": [],
@@ -204,6 +216,12 @@
               "src": "assets/Pessoas/Retrato familiar em 3D fofo/2.webp",
               "w": 1254,
               "h": 1254
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato familiar em 3D fofo/3.webp",
+              "w": 180,
+              "h": 180
             }
           ],
           "campos": [],
@@ -236,6 +254,12 @@
               "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/2.webp",
               "w": 1212,
               "h": 1297
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/3.webp",
+              "w": 1069,
+              "h": 1199
             }
           ],
           "campos": [],
@@ -268,6 +292,12 @@
               "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/2.webp",
               "w": 1199,
               "h": 1312
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/3.webp",
+              "w": 1440,
+              "h": 1920
             }
           ],
           "campos": [],
