@@ -88,7 +88,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02e
 .polaroide:nth-child(2) .fita { background: rgba(160, 190, 165, .6); transform: rotate(-2deg); }
 .polaroide:nth-child(3) .fita { background: rgba(230, 180, 160, .55); transform: rotate(-4deg); }
 
-/* ---------- Foto real sobreposta ---------- */
+/* ---------- Arte 3D sobreposta à peça ---------- */
 .com-real { position: relative; }
 .foto-real {
   position: absolute; right: 8px; bottom: 8px; width: 34%;
@@ -96,7 +96,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02e
   box-shadow: 0 4px 12px rgba(35, 42, 36, .2);
   transform: rotate(4deg);
 }
-.foto-real img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.foto-real img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
 
 /* ---------- Trabalhos ---------- */
 .trabalhos { background: var(--bg-2); padding: 80px 0; }
@@ -152,7 +152,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02e
 .destaque-fotos .principal { flex: 1 1 0; min-width: 0; margin: 0; }
 .destaque-fotos .principal img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 20px; background: #EEF0EA; }
 .destaque-fotos .chegou { flex: 0 0 38%; min-width: 0; margin: 0 0 24px; }
-.destaque-fotos .chegou img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 6px solid var(--papel); box-shadow: var(--sombra); }
+.destaque-fotos .chegou img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 14px; border: 6px solid var(--papel); box-shadow: var(--sombra); }
 .destaque-fotos figcaption { margin-top: 6px; font-family: var(--mao); font-size: 22px; color: var(--suave); text-align: center; }
 .destaque-texto { flex: 1 1 380px; min-width: 0; }
 .destaque-texto .manuscrito { margin: 0 0 4px; font-size: 26px; }

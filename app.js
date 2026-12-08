@@ -74,9 +74,9 @@ function criarMidia(midia, { modo = 'miniatura', alt = '' } = {}) {
   return img;
 }
 
-function fotoReal(item, classe = 'foto-real') {
+function fotoArte(item, classe = 'foto-real') {
   const el = criar('span', classe);
-  const img = criarMidia(item.real, { alt: `Foto real que deu origem a ${item.nome}` });
+  const img = criarMidia(item.arte, { alt: `Arte 3D de ${item.nome}` });
   el.append(img);
   return el;
 }
@@ -128,7 +128,7 @@ function montarCategorias() {
       const foto = criar('div', 'card-foto com-real');
       foto.append(criarMidia(item.capa, { alt: item.nome }));
       if (item.capa.tipo !== 'foto') foto.append(criar('span', 'play', '▶'));
-      if (item.real) foto.append(fotoReal(item));
+      if (item.arte) foto.append(fotoArte(item));
       card.append(foto, criar('p', 'card-nome', item.nome), criar('p', 'card-ver', 'ver o processo →'));
       linha.append(card);
     });
@@ -152,9 +152,9 @@ function montarCategorias() {
 }
 
 function montarDestaque() {
-  // prefere peças com foto real; entre elas, a de ficha mais completa (empate: sorteio)
+  // prefere peças com arte 3D; entre elas, a de ficha mais completa (empate: sorteio)
   const itens = todosItens().filter((i) => i.capa.tipo === 'foto');
-  const pool = itens.some((i) => i.real) ? itens.filter((i) => i.real) : itens.filter((i) => i.campos.length);
+  const pool = itens.some((i) => i.arte) ? itens.filter((i) => i.arte) : itens.filter((i) => i.campos.length);
   if (!pool.length) { temDestaque = false; return; }
   const max = Math.max(...pool.map((i) => i.campos.length));
   const topo = pool.filter((i) => i.campos.length === max);
@@ -165,9 +165,9 @@ function montarDestaque() {
   const principal = criar('figure', 'principal');
   principal.append(criarMidia(item.capa, { alt: item.nome }));
   fotos.append(principal);
-  if (item.real) {
+  if (item.arte) {
     const chegou = criar('figure', 'chegou');
-    chegou.append(criarMidia(item.real, { alt: `Foto real que deu origem a ${item.nome}` }), criar('figcaption', '', 'a foto que chegou'));
+    chegou.append(criarMidia(item.arte, { alt: `Arte 3D de ${item.nome}` }), criar('figcaption', '', 'a arte 3D'));
     fotos.append(chegou);
   }
 
@@ -204,7 +204,7 @@ function mostrarItem(item) {
   elMidias.innerHTML = '';
   const total = item.midias.length;
   const ehVideo = (m) => m.tipo !== 'foto';
-  const idxReal = item.real ? item.midias.findIndex((m) => m.src === item.real.src) : -1;
+  const idxReal = item.arte ? item.midias.findIndex((m) => m.src === item.arte.src) : -1;
 
   const botaoAbrir = (i, rotulo) => {
     const b = criar('button', 'abrir');
@@ -219,13 +219,13 @@ function mostrarItem(item) {
     return el;
   };
 
-  // 1) peça em destaque, com a foto real sobreposta
+  // 1) peça impressa em destaque, com a arte 3D sobreposta
   const principal = bloco(item.midias[0], 0, 'destaque-item', ehVideo(item.midias[0]) ? 'gif' : 'miniatura');
   if (idxReal > 0) {
     const real = criar('button', 'foto-real');
     real.type = 'button';
-    real.setAttribute('aria-label', 'Ampliar a foto real que deu origem à peça');
-    real.append(criarMidia(item.real, { alt: '' }), criar('span', '', 'a foto que chegou'));
+    real.setAttribute('aria-label', 'Ampliar a arte 3D da peça');
+    real.append(criarMidia(item.arte, { alt: '' }), criar('span', '', 'a arte 3D'));
     real.addEventListener('click', () => abrirLightbox(item.midias, idxReal, item.nome));
     principal.append(real);
   }

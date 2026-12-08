@@ -11,8 +11,9 @@ O que o script faz:
   3. Gera galeria.json, que o site lê para montar as categorias e os itens.
 
 Nomes especiais dentro de cada item:
-  1.*  -> foto principal da peça (aparece grande no card e na página)
-  2.*  -> foto real de referência (aparece pequena, sobreposta à principal)
+  1.*  -> foto da peça impressa (aparece grande no card e na página)
+  2.*  -> arte 3D da peça (aparece pequena, sobreposta à 1)
+  3.*  -> foto real enviada pelo cliente: guardada, mas NÃO aparece no site
   demais arquivos -> fotos e vídeos do processo, com qualquer nome
 Sem "1", vale "capa", depois o arquivo com o nome da pasta, depois a primeira foto.
 """
@@ -218,18 +219,23 @@ def processar_item(pasta_item: Path):
     if not midias and not youtube:
         return None
 
-    real = None
+    arte = None
     if midias:
         por_nome = lambda *nomes: next((m for n in nomes for m in midias if m["_stem"] == n), None)
+        # 3 = foto real do cliente: fica fora do site por privacidade
+        midias = [m for m in midias if m["_stem"] != "3"]
+        if not midias and not youtube:
+            return None
+    if midias:
         capa = por_nome("1", "capa", nfc(pasta_item.name).lower()) \
             or next((m for m in midias if m["tipo"] == "foto"), midias[0])
         midias.remove(capa)
-        real = por_nome("2", "foto-original")
-        if real and real["tipo"] == "foto":
-            midias.remove(real)
+        arte = por_nome("2")
+        if arte and arte["tipo"] == "foto":
+            midias.remove(arte)
         else:
-            real = None
-        midias[0:0] = [capa] + ([real] if real else []) + youtube
+            arte = None
+        midias[0:0] = [capa] + ([arte] if arte else []) + youtube
         for m in midias:
             m.pop("_stem", None)
     else:  # item só com vídeos do YouTube
@@ -240,7 +246,7 @@ def processar_item(pasta_item: Path):
         "nome": nome_exibicao(pasta_item.name),
         "id": nfc(f"{pasta_item.parent.name}/{pasta_item.name}"),
         "capa": capa,
-        "real": real,
+        "arte": arte,
         "midias": midias,
         "campos": campos_info(info),
         "info": renderizar_info(info),

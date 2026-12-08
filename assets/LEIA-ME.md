@@ -7,8 +7,9 @@ Cada **subpasta** é um **item** (um card). O nome da subpasta é o nome que apa
 assets/
 ├── Pessoas/                      ← categoria
 │   └── Senhora Elegante no Café/ ← item
-│       ├── 1.jpg                 ← foto principal da peça (grande no card)
-│       ├── 2.jpg                 ← foto real que deu origem (pequena, sobreposta)
+│       ├── 1.jpg                 ← foto da peça impressa (grande no card)
+│       ├── 2.jpg                 ← arte 3D (pequena, sobreposta à 1)
+│       ├── 3.jpg                 ← foto real do cliente: guardada, NÃO aparece no site
 │       ├── IMG_4521.jpg          ← demais fotos/vídeos do processo, qualquer nome
 │       ├── VID_0032.mp4
 │       └── info.md               ← informações da impressão
@@ -27,10 +28,10 @@ assets/
 
 ## Regras
 
-- **`1`** = foto principal da peça. Sem ela, vale a foto com o mesmo nome da pasta;
-  sem essa, a primeira em ordem alfabética.
-- **`2`** = foto real (a que o cliente mandou). Aparece pequena, sobreposta à `1`.
-  É opcional: sem ela, o card mostra só a peça.
+- **`1`** = foto da peça impressa. Se ainda não tiver, use a arte 3D como `1`.
+- **`2`** = arte 3D. Aparece pequena, sobreposta à `1`. Opcional.
+- **`3`** = foto real enviada pelo cliente. Fica guardada, mas o site **não mostra**.
+  Atenção: o repositório é público, então o arquivo ainda pode ser aberto pelo GitHub.
 - **Demais arquivos:** qualquer nome. Aparecem depois, em ordem alfabética.
 - **Vídeos do YouTube:** cole os links na seção `## Vídeos` do `info.md`.
 - **Ordem dos itens e categorias:** alfabética. Para escolher a ordem, comece o nome com

@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T02:12:05+00:00",
+  "gerado_em": "2026-12-08T16:28:36+00:00",
   "categorias": [
     {
       "nome": "Diversos",
@@ -9,15 +9,15 @@
           "id": "Diversos/Troféu DNA",
           "capa": {
             "tipo": "foto",
-            "src": "assets/Diversos/Troféu DNA/Troféu Dourado da Ciência e Dedicação.webp",
+            "src": "assets/Diversos/Troféu DNA/1.webp",
             "w": 1199,
             "h": 1312
           },
-          "real": null,
+          "arte": null,
           "midias": [
             {
               "tipo": "foto",
-              "src": "assets/Diversos/Troféu DNA/Troféu Dourado da Ciência e Dedicação.webp",
+              "src": "assets/Diversos/Troféu DNA/1.webp",
               "w": 1199,
               "h": 1312
             }
@@ -39,7 +39,7 @@
             "w": 633,
             "h": 1125
           },
-          "real": {
+          "arte": {
             "tipo": "foto",
             "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
             "w": 941,
@@ -57,12 +57,6 @@
               "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
               "w": 941,
               "h": 1671
-            },
-            {
-              "tipo": "foto",
-              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/3.webp",
-              "w": 579,
-              "h": 1030
             }
           ],
           "campos": [
@@ -118,7 +112,7 @@
             "w": 733,
             "h": 916
           },
-          "real": null,
+          "arte": null,
           "midias": [
             {
               "tipo": "foto",
@@ -136,33 +130,27 @@
           "capa": {
             "tipo": "foto",
             "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/1.webp",
-            "w": 1199,
-            "h": 1312
+            "w": 1056,
+            "h": 1408
           },
-          "real": {
+          "arte": {
             "tipo": "foto",
             "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/2.webp",
-            "w": 1086,
-            "h": 1448
+            "w": 1199,
+            "h": 1312
           },
           "midias": [
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/1.webp",
-              "w": 1199,
-              "h": 1312
+              "w": 1056,
+              "h": 1408
             },
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/2.webp",
-              "w": 1086,
-              "h": 1448
-            },
-            {
-              "tipo": "foto",
-              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/1-png.webp",
-              "w": 1056,
-              "h": 1408
+              "w": 1199,
+              "h": 1312
             }
           ],
           "campos": [],
@@ -177,7 +165,7 @@
             "w": 960,
             "h": 1280
           },
-          "real": null,
+          "arte": null,
           "midias": [
             {
               "tipo": "foto",
@@ -198,7 +186,7 @@
             "w": 1056,
             "h": 1408
           },
-          "real": {
+          "arte": {
             "tipo": "foto",
             "src": "assets/Pessoas/Retrato familiar em 3D fofo/2.webp",
             "w": 1254,
@@ -216,12 +204,6 @@
               "src": "assets/Pessoas/Retrato familiar em 3D fofo/2.webp",
               "w": 1254,
               "h": 1254
-            },
-            {
-              "tipo": "foto",
-              "src": "assets/Pessoas/Retrato familiar em 3D fofo/transferir.webp",
-              "w": 180,
-              "h": 180
             }
           ],
           "campos": [],
@@ -233,33 +215,27 @@
           "capa": {
             "tipo": "foto",
             "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/1.webp",
-            "w": 1212,
-            "h": 1297
+            "w": 678,
+            "h": 848
           },
-          "real": {
+          "arte": {
             "tipo": "foto",
             "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/2.webp",
-            "w": 1069,
-            "h": 1199
+            "w": 1212,
+            "h": 1297
           },
           "midias": [
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/1.webp",
-              "w": 1212,
-              "h": 1297
+              "w": 678,
+              "h": 848
             },
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/2.webp",
-              "w": 1069,
-              "h": 1199
-            },
-            {
-              "tipo": "foto",
-              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/1-jpeg.webp",
-              "w": 678,
-              "h": 848
+              "w": 1212,
+              "h": 1297
             }
           ],
           "campos": [],
@@ -271,27 +247,27 @@
           "capa": {
             "tipo": "foto",
             "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/1.webp",
-            "w": 1199,
-            "h": 1312
+            "w": 1068,
+            "h": 1600
           },
-          "real": {
+          "arte": {
             "tipo": "foto",
             "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/2.webp",
-            "w": 1440,
-            "h": 1920
+            "w": 1199,
+            "h": 1312
           },
           "midias": [
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/1.webp",
-              "w": 1199,
-              "h": 1312
+              "w": 1068,
+              "h": 1600
             },
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Senhora Elegante no Café Aconchegante/2.webp",
-              "w": 1440,
-              "h": 1920
+              "w": 1199,
+              "h": 1312
             }
           ],
           "campos": [],
@@ -311,11 +287,11 @@
             "w": 1173,
             "h": 1600
           },
-          "real": {
+          "arte": {
             "tipo": "foto",
             "src": "assets/Temáticos/GTA/2.webp",
-            "w": 1396,
-            "h": 1127
+            "w": 1170,
+            "h": 1150
           },
           "midias": [
             {
@@ -327,14 +303,14 @@
             {
               "tipo": "foto",
               "src": "assets/Temáticos/GTA/2.webp",
-              "w": 1396,
-              "h": 1127
+              "w": 1170,
+              "h": 1150
             },
             {
               "tipo": "foto",
-              "src": "assets/Temáticos/GTA/JasoneLuciaGTA6.webp",
-              "w": 1170,
-              "h": 1150
+              "src": "assets/Temáticos/GTA/impressa-2.webp",
+              "w": 1396,
+              "h": 1127
             }
           ],
           "campos": [
