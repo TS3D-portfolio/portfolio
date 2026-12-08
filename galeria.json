@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-08T01:12:57+00:00",
+  "gerado_em": "2026-12-08T01:56:34+00:00",
   "categorias": [
     {
       "nome": "Diversos",
@@ -42,8 +42,8 @@
           "real": {
             "tipo": "foto",
             "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
-            "w": 1080,
-            "h": 1920
+            "w": 579,
+            "h": 1030
           },
           "midias": [
             {
@@ -55,8 +55,76 @@
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/2.webp",
-              "w": 1080,
-              "h": 1920
+              "w": 579,
+              "h": 1030
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Casal chibi em terraço mediterrâneo/1-jpeg.webp",
+              "w": 633,
+              "h": 1125
+            }
+          ],
+          "campos": [
+            {
+              "rotulo": "Altura",
+              "valor": "18cm"
+            },
+            {
+              "rotulo": "Peso",
+              "valor": "85g"
+            },
+            {
+              "rotulo": "Tecnologia",
+              "valor": "Filamento"
+            },
+            {
+              "rotulo": "Impressora",
+              "valor": "Creality K2"
+            },
+            {
+              "rotulo": "Material",
+              "valor": "PLA"
+            },
+            {
+              "rotulo": "Altura de camada",
+              "valor": "0,2mm"
+            },
+            {
+              "rotulo": "Tempo de impressão",
+              "valor": "8h55min"
+            },
+            {
+              "rotulo": "Pintura",
+              "valor": "Pincel PVA + tinta acrília"
+            },
+            {
+              "rotulo": "Proteção / verniz",
+              "valor": "sim"
+            },
+            {
+              "rotulo": "Tempo de acabamento",
+              "valor": "3h"
+            }
+          ],
+          "info": "<h2>Peça</h2>\n<ul>\n<li><strong>Altura:</strong> 18cm</li>\n<li><strong>Peso:</strong> 85g</li>\n</ul>\n<h2>Impressão</h2>\n<ul>\n<li><strong>Tecnologia:</strong> Filamento</li>\n<li><strong>Impressora:</strong> Creality K2</li>\n<li><strong>Material:</strong> PLA</li>\n<li><strong>Altura de camada:</strong> 0,2mm</li>\n<li><strong>Tempo de impressão:</strong> 8h55min</li>\n</ul>\n<h2>Acabamento</h2>\n<ul>\n<li><strong>Pintura:</strong> Pincel PVA + tinta acrília</li>\n<li><strong>Proteção / verniz:</strong> sim</li>\n<li><strong>Tempo de acabamento:</strong> 3h</li>\n</ul>"
+        },
+        {
+          "nome": "Casal com roupa natalina",
+          "id": "Pessoas/Casal com roupa natalina",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Casal com roupa natalina/1.webp",
+            "w": 733,
+            "h": 916
+          },
+          "real": null,
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Casal com roupa natalina/1.webp",
+              "w": 733,
+              "h": 916
             }
           ],
           "campos": [],
@@ -89,6 +157,71 @@
               "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/2.webp",
               "w": 1086,
               "h": 1448
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Formatura Infantil com Dinossauro Azul/1-png.webp",
+              "w": 1056,
+              "h": 1408
+            }
+          ],
+          "campos": [],
+          "info": ""
+        },
+        {
+          "nome": "Mão e filha rosa e verde",
+          "id": "Pessoas/Mão e filha rosa e verde",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Mão e filha rosa e verde/1.webp",
+            "w": 960,
+            "h": 1280
+          },
+          "real": null,
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Mão e filha rosa e verde/1.webp",
+              "w": 960,
+              "h": 1280
+            }
+          ],
+          "campos": [],
+          "info": ""
+        },
+        {
+          "nome": "Retrato familiar em 3D fofo",
+          "id": "Pessoas/Retrato familiar em 3D fofo",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Retrato familiar em 3D fofo/1.webp",
+            "w": 1056,
+            "h": 1408
+          },
+          "real": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Retrato familiar em 3D fofo/2.webp",
+            "w": 1254,
+            "h": 1254
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato familiar em 3D fofo/1.webp",
+              "w": 1056,
+              "h": 1408
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato familiar em 3D fofo/2.webp",
+              "w": 1254,
+              "h": 1254
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato familiar em 3D fofo/transferir.webp",
+              "w": 180,
+              "h": 180
             }
           ],
           "campos": [],
@@ -121,6 +254,12 @@
               "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/2.webp",
               "w": 1069,
               "h": 1199
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/1-jpeg.webp",
+              "w": 678,
+              "h": 848
             }
           ],
           "campos": [],
