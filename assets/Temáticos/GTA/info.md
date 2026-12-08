@@ -7,7 +7,7 @@
 ## Peça
 
 - **Tipo:** <!-- ex.: miniatura personalizada, action figure, peça funcional -->
-- **Altura:**
+- **Altura:** 15cm
 - **Dimensões (A × L × P):**
 - **Peso:**
 - **Escala:**
@@ -16,12 +16,12 @@
 ## Impressão
 
 - **Tecnologia:** <!-- Resina (SLA/MSLA) ou Filamento (FDM) -->
-- **Impressora:**
-- **Material:** <!-- ex.: resina 8K cinza, PLA, PETG -->
+- **Impressora:** Creality Hi e Creality K2
+- **Material:** PLA e PETG<!-- ex.: resina 8K cinza, PLA, PETG -->
 - **Cor do material:**
-- **Altura de camada:**
-- **Tempo de impressão:**
-- **Material gasto:** <!-- ex.: 85 ml de resina, 60 g de filamento -->
+- **Altura de camada:** 0,12mm
+- **Tempo de impressão:** 14h10
+- **Material gasto:** 215g<!-- ex.: 85 ml de resina, 60 g de filamento -->
 
 ## Acabamento
 
