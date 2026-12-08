@@ -21,7 +21,7 @@
 - **Cor do material:**
 - **Altura de camada:** 0,12mm
 - **Tempo de impressão:** 14h10
-- **Material gasto:** 215g<!-- ex.: 85 ml de resina, 60 g de filamento -->
+- **Material gasto:** 80g<!-- ex.: 85 ml de resina, 60 g de filamento -->
 
 ## Acabamento
 
