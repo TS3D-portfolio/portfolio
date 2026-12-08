@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-06T18:11:13+00:00",
+  "gerado_em": "2026-12-08T01:10:15+00:00",
   "categorias": [
     {
       "nome": "Diversos",
@@ -148,6 +148,18 @@
               "src": "assets/Temáticos/GTA/Diorama de Ação em Alta Definição.webp",
               "w": 1396,
               "h": 1127
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Temáticos/GTA/jASONElUCIAgta6.1.webp",
+              "w": 1173,
+              "h": 1600
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Temáticos/GTA/JasoneLuciaGTA6.webp",
+              "w": 1170,
+              "h": 1150
             }
           ],
           "info": ""
