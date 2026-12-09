@@ -43,14 +43,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02e
   align-items: center;
   justify-content: space-between;
 }
-.marca { display: flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; }
-.marca-selo {
-  display: grid; place-items: center;
-  width: 40px; height: 40px; border-radius: 12px;
-  background: var(--verde); color: var(--bg);
-  font-family: var(--titulo); font-weight: 700; font-size: 15px;
-}
-.marca-nome { font-family: var(--titulo); font-weight: 700; font-size: 22px; }
+.marca { display: flex; align-items: center; color: var(--tinta); text-decoration: none; }
+.marca img { display: block; height: 72px; width: auto; }
 .menu { display: flex; flex-wrap: wrap; gap: 6px; font-weight: 700; font-size: 15px; }
 .menu a { padding: 10px 16px; border-radius: 999px; color: var(--tinta); text-decoration: none; }
 .menu a:hover { background: var(--bg-2); }
@@ -230,6 +224,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02e
 
 .rodape { padding: 24px 32px; text-align: center; font-size: 13px; color: var(--suave); }
 .rodape p { margin: 0; }
+.rodape-logo { display: block; width: 170px; height: auto; margin: 8px auto 18px; }
 
 /* ---------- Visualização ampliada ---------- */
 .lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; }
@@ -258,6 +253,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02e
 @media (max-width: 760px) {
   .container, .topo { padding-left: 18px; padding-right: 18px; }
   .menu a { padding: 8px 12px; font-size: 14px; }
+  .marca img { height: 50px; }
   .hero { padding: 32px 18px 64px; }
   .polaroides { gap: 18px; }
   .polaroide, .polaroide:nth-child(2) { width: 44%; margin-top: 0; padding: 8px 8px 10px; }
