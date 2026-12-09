@@ -1,13 +1,16 @@
-/* TS3D — "Oficina de polaroides": claro, artesanal, verde-sálvia */
+/* TS3D — "Oficina de polaroides": claro e artesanal; roxo da marca com apoio verde-sálvia */
 :root {
   --bg: #FBFAF6;
-  --bg-2: #F1F3EC;
+  --bg-2: #F3EEF8;
   --papel: #FFFFFF;
   --tinta: #232A24;
   --suave: #59615A;
   --verde: #3F5A43;
   --verde-claro: #D6E2D3;
-  --borda: #DDE2D6;
+  --roxo: #8A2BE2;          /* roxo principal da marca */
+  --roxo-p: #4B0082;        /* roxo profundo */
+  --roxo-escuro: #2B0A4F;   /* títulos */
+  --borda: #E2D8EE;
   --sombra: 0 6px 18px rgba(35, 42, 36, .08);
   --titulo: 'Bricolage Grotesque', system-ui, sans-serif;
   --mao: 'Caveat', cursive;
@@ -24,8 +27,9 @@ body {
   line-height: 1.6;
 }
 img, video { max-width: 100%; height: auto; }
-a { color: var(--verde); }
+a { color: var(--roxo-p); }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02em; }
+.hero h1, .trabalhos h2, .item-view h2 { color: var(--roxo-escuro); }
 [hidden] { display: none !important; }
 
 .container { width: min(1180px, 100%); margin: 0 auto; padding: 0 32px; }
@@ -48,8 +52,8 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02e
 .menu { display: flex; flex-wrap: wrap; gap: 6px; font-weight: 700; font-size: 15px; }
 .menu a { padding: 10px 16px; border-radius: 999px; color: var(--tinta); text-decoration: none; }
 .menu a:hover { background: var(--bg-2); }
-.menu .menu-cta { background: var(--verde); color: var(--bg); }
-.menu .menu-cta:hover { background: #2E4432; }
+.menu .menu-cta { background: linear-gradient(135deg, var(--roxo), var(--roxo-p)); color: #fff; }
+.menu .menu-cta:hover { background: var(--roxo-p); }
 
 /* ---------- Abertura ---------- */
 .hero { text-align: center; padding: 48px 32px 88px; }
@@ -205,7 +209,7 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02e
 .item-info p:last-child { margin-bottom: 0; }
 
 /* ---------- Contato ---------- */
-.contato { background: var(--verde); color: var(--bg); }
+.contato { background: linear-gradient(135deg, var(--roxo-p), var(--roxo-escuro)); color: var(--bg); }
 .contato-grade { display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; padding-top: 80px; padding-bottom: 80px; }
 .contato-texto { flex: 1 1 420px; min-width: 0; }
 .contato-texto .manuscrito { margin: 0 0 4px; font-size: 30px; color: var(--verde-claro); }
