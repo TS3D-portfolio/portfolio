@@ -7,28 +7,28 @@
 ## Peça
 
 - **Tipo:** <!-- ex.: miniatura personalizada, action figure, peça funcional -->
-- **Altura:**
+- **Altura:** 180mm
 - **Dimensões (A × L × P):**
-- **Peso:**
-- **Escala:**
-- **Partes / montagem:** <!-- ex.: peça única, 3 partes coladas, base removível -->
+- **Peso:** 85g
+- **Escala:** 1:9
+- **Partes / montagem:** 2 parte - personagens + base <!-- ex.: peça única, 3 partes coladas, base removível -->
 
 ## Impressão
 
 - **Tecnologia:** <!-- Resina (SLA/MSLA) ou Filamento (FDM) -->
 - **Impressora:**
-- **Material:** <!-- ex.: resina 8K cinza, PLA, PETG -->
+- **Material:** PLA (personagem) / PETG (base) <!-- ex.: resina 8K cinza, PLA, PETG -->
 - **Cor do material:**
-- **Altura de camada:**
+- **Altura de camada:** 0,8 à 1,2mm (variável)
 - **Tempo de impressão:**
 - **Material gasto:** <!-- ex.: 85 ml de resina, 60 g de filamento -->
 
 ## Acabamento
 
-- **Pós-processamento:** <!-- ex.: lavagem, cura UV, lixamento, primer -->
-- **Pintura:** <!-- ex.: aerógrafo + pincel, acrílica, sem pintura -->
-- **Proteção / verniz:**
-- **Tempo de acabamento:**
+- **Pós-processamento:** Lixamento + primer <!-- ex.: lavagem, cura UV, lixamento, primer -->
+- **Pintura:** Pincel, PVA + acrílica <!-- ex.: aerógrafo + pincel, acrílica, sem pintura -->
+- **Proteção / verniz:** verniz fosco e brilhando
+- **Tempo de acabamento:** 2h
 
 ## Projeto
 
