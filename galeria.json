@@ -1,9 +1,100 @@
 {
-  "gerado_em": "2026-12-08T16:30:52+00:00",
+  "gerado_em": "2026-12-15T01:23:39+00:00",
   "categorias": [
     {
       "nome": "Diversos",
       "itens": [
+        {
+          "nome": "Boneco Kiwi - minecraft",
+          "id": "Diversos/Boneco Kiwi - minecraft",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Diversos/Boneco Kiwi - minecraft/1.webp",
+            "w": 1600,
+            "h": 1159
+          },
+          "arte": {
+            "tipo": "foto",
+            "src": "assets/Diversos/Boneco Kiwi - minecraft/2.webp",
+            "w": 1330,
+            "h": 1920
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Diversos/Boneco Kiwi - minecraft/1.webp",
+              "w": 1600,
+              "h": 1159
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Diversos/Boneco Kiwi - minecraft/2.webp",
+              "w": 1330,
+              "h": 1920
+            }
+          ],
+          "campos": [],
+          "info": ""
+        },
+        {
+          "nome": "Chaveiro iPhone Brinde",
+          "id": "Diversos/Chaveiro iPhone Brinde",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Diversos/Chaveiro iPhone Brinde/1.webp",
+            "w": 810,
+            "h": 1080
+          },
+          "arte": {
+            "tipo": "foto",
+            "src": "assets/Diversos/Chaveiro iPhone Brinde/2.webp",
+            "w": 843,
+            "h": 809
+          },
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Diversos/Chaveiro iPhone Brinde/1.webp",
+              "w": 810,
+              "h": 1080
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Diversos/Chaveiro iPhone Brinde/2.webp",
+              "w": 843,
+              "h": 809
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Diversos/Chaveiro iPhone Brinde/3.webp",
+              "w": 810,
+              "h": 1080
+            }
+          ],
+          "campos": [],
+          "info": ""
+        },
+        {
+          "nome": "Torre Xadrez",
+          "id": "Diversos/Torre Xadrez",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Diversos/Torre Xadrez/2.webp",
+            "w": 1254,
+            "h": 1254
+          },
+          "arte": null,
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Diversos/Torre Xadrez/2.webp",
+              "w": 1254,
+              "h": 1254
+            }
+          ],
+          "campos": [],
+          "info": ""
+        },
         {
           "nome": "Troféu DNA",
           "id": "Diversos/Troféu DNA",
@@ -177,17 +268,75 @@
             "w": 960,
             "h": 1280
           },
-          "arte": null,
+          "arte": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Mão e filha rosa e verde/2.webp",
+            "w": 1199,
+            "h": 1312
+          },
           "midias": [
             {
               "tipo": "foto",
               "src": "assets/Pessoas/Mão e filha rosa e verde/1.webp",
               "w": 960,
               "h": 1280
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Mão e filha rosa e verde/2.webp",
+              "w": 1199,
+              "h": 1312
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Mão e filha rosa e verde/3.webp",
+              "w": 1220,
+              "h": 1627
             }
           ],
-          "campos": [],
-          "info": ""
+          "campos": [
+            {
+              "rotulo": "Altura",
+              "valor": "180mm"
+            },
+            {
+              "rotulo": "Peso",
+              "valor": "85g"
+            },
+            {
+              "rotulo": "Escala",
+              "valor": "1:9"
+            },
+            {
+              "rotulo": "Partes / montagem",
+              "valor": "2 parte - personagens + base"
+            },
+            {
+              "rotulo": "Material",
+              "valor": "PLA (personagem) / PETG (base)"
+            },
+            {
+              "rotulo": "Altura de camada",
+              "valor": "0,8 à 1,2mm (variável)"
+            },
+            {
+              "rotulo": "Pós-processamento",
+              "valor": "Lixamento + primer"
+            },
+            {
+              "rotulo": "Pintura",
+              "valor": "Pincel, PVA + acrílica"
+            },
+            {
+              "rotulo": "Proteção / verniz",
+              "valor": "verniz fosco e brilhando"
+            },
+            {
+              "rotulo": "Tempo de acabamento",
+              "valor": "2h"
+            }
+          ],
+          "info": "<h2>Peça</h2>\n<ul>\n<li><strong>Altura:</strong> 180mm</li>\n<li><strong>Peso:</strong> 85g</li>\n<li><strong>Escala:</strong> 1:9</li>\n<li><strong>Partes / montagem:</strong> 2 parte - personagens + base </li>\n</ul>\n<h2>Impressão</h2>\n<ul>\n<li><strong>Material:</strong> PLA (personagem) / PETG (base) </li>\n<li><strong>Altura de camada:</strong> 0,8 à 1,2mm (variável)</li>\n</ul>\n<h2>Acabamento</h2>\n<ul>\n<li><strong>Pós-processamento:</strong> Lixamento + primer </li>\n<li><strong>Pintura:</strong> Pincel, PVA + acrílica </li>\n<li><strong>Proteção / verniz:</strong> verniz fosco e brilhando</li>\n<li><strong>Tempo de acabamento:</strong> 2h</li>\n</ul>"
         },
         {
           "nome": "Retrato familiar em 3D fofo",
@@ -260,6 +409,33 @@
               "src": "assets/Pessoas/Retrato Familiar no Parque ensolarado/3.webp",
               "w": 1069,
               "h": 1199
+            }
+          ],
+          "campos": [],
+          "info": ""
+        },
+        {
+          "nome": "Senhora com Cachorro no colo",
+          "id": "Pessoas/Senhora com Cachorro no colo",
+          "capa": {
+            "tipo": "foto",
+            "src": "assets/Pessoas/Senhora com Cachorro no colo/2.webp",
+            "w": 1024,
+            "h": 1536
+          },
+          "arte": null,
+          "midias": [
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Senhora com Cachorro no colo/2.webp",
+              "w": 1024,
+              "h": 1536
+            },
+            {
+              "tipo": "foto",
+              "src": "assets/Pessoas/Senhora com Cachorro no colo/3.webp",
+              "w": 900,
+              "h": 900
             }
           ],
           "campos": [],
